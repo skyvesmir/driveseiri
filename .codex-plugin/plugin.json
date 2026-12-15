@@ -1,0 +1,19 @@
+{
+  "interface": {
+    "category": "Productivity",
+    "defaultPrompt": "Google Driveを安全に整理して。まず調査と整理案を提示して。",
+    "developerName": "Sky Vesmir",
+    "displayName": "Drive Organizer V2",
+    "longDescription": "Google Driveの容量分析・重複調査・分類・安全な移動計画・作業再開・Obsidian最適化。Google Drive接続を利用し、承認済み操作だけを検証付きで実行する。",
+    "shortDescription": "Drive整理・容量監査・Obsidian",
+    "capabilities": []
+  },
+  "name": "drive-organizer-standalone",
+  "version": "2.0.1",
+  "description": "Google Drive organization, storage audits, safe deduplication, Obsidian optimization, and resumable approved operations.",
+  "author": {
+    "name": "Sky Vesmir"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

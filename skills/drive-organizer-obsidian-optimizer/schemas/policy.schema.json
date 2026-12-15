@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "policy",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "management_account_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "protected_ownership_classes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "excluded_roots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "excluded_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "disposition": {
+      "enum": [
+        "keep",
+        "quarantine",
+        "trash_explicit_only"
+      ]
+    },
+    "hash_requirement": {
+      "const": "sha256_and_size"
+    },
+    "permitted_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "visibility_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "category_hints": {
+      "type": "object"
+    },
+    "log_destination": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "management_account_ref",
+    "protected_ownership_classes",
+    "excluded_roots",
+    "excluded_types",
+    "disposition",
+    "hash_requirement",
+    "permitted_actions",
+    "visibility_constraints",
+    "category_hints",
+    "log_destination"
+  ],
+  "additionalProperties": true,
+  "examples": [
+    {
+      "version": "example-not-active",
+      "management_account_ref": null,
+      "protected_ownership_classes": [
+        "other",
+        "unknown",
+        "school_owned"
+      ],
+      "excluded_roots": [],
+      "excluded_types": [
+        "SQL",
+        "DB backup"
+      ],
+      "disposition": "quarantine",
+      "hash_requirement": "sha256_and_size",
+      "permitted_actions": [
+        "move",
+        "create_folder",
+        "quarantine"
+      ],
+      "visibility_constraints": [
+        "no access widening",
+        "no loss of needed access"
+      ],
+      "category_hints": {
+        "strategy": "reuse confirmed existing purposes"
+      },
+      "log_destination": null
+    }
+  ]
+}

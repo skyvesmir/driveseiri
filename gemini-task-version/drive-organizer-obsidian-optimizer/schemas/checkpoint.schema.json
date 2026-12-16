@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "checkpoint",
+  "type": "object",
+  "properties": {
+    "scan_id": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "shard_id": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "account": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "connector": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "query": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+    "page_size": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+    "generation": { "type": "integer", "minimum": 1 },
+    "last_commit_id": { "anyOf": [{ "type": "string", "pattern": "^[0-9a-f]{64}$" }, { "type": "null" }] },
+    "completed_watermark": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "scan_started_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "incomplete_scan_ref": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "pending_operation_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "last_event_id": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "watermark_advanced": { "type": "boolean" },
+    "seen_page_tokens": { "type": "array", "items": { "type": "string" } },
+    "terminal": { "type": "boolean" },
+    "completeness": { "enum": ["complete", "partial", "unknown"] }
+  },
+  "required": [
+    "completed_watermark", "scan_started_at", "incomplete_scan_ref",
+    "pending_operation_ids", "last_event_id", "watermark_advanced"
+  ],
+  "additionalProperties": true
+}

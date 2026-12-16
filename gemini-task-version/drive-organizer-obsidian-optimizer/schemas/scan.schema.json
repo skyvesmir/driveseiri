@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scan",
+  "type": "object",
+  "properties": {
+    "scan_id": { "type": "string", "minLength": 1 },
+    "account": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "connector": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "capability_profile": { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string" },
+    "scope": { "type": "object" },
+    "exclusions": { "type": "array", "items": { "type": "object" } },
+    "expected_shards": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "completed_shards": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "queue": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "visited_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "inaccessible_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "per_folder_cursor": { "type": "object" },
+    "failures": { "type": "array", "items": { "type": "object" } },
+    "search_cap_hit": { "type": "boolean" },
+    "loop_detected": { "type": "boolean" },
+    "incomplete_enumeration": { "type": "boolean" },
+    "empty_page_with_token_abort": { "type": "boolean" },
+    "started_at": { "type": "string", "format": "date-time" },
+    "completed_watermark": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "completeness": { "enum": ["complete", "partial", "unknown"] },
+    "integrity": { "type": "string" },
+    "telemetry": { "type": "object" }
+  },
+  "required": [
+    "scan_id", "scope", "exclusions", "queue", "visited_ids",
+    "per_folder_cursor", "failures", "started_at", "completeness"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "inventory",
+  "type": "object",
+  "properties": {
+    "file_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "mime": { "type": "string", "minLength": 1 },
+    "parent_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "size_bytes": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+    "observed_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "first_observed_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "last_observed_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "owner_status": { "enum": ["managed", "other", "unknown"] },
+    "owner_account": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "observed_by_account": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "visibility_status": { "type": "string", "minLength": 1 },
+    "visibility_by_account": { "type": "object" },
+    "trashed": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+    "version": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "modified_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "sha256": { "anyOf": [{ "type": "string", "pattern": "^[0-9a-f]{64}$" }, { "type": "null" }] },
+    "md5": { "anyOf": [{ "type": "string", "pattern": "^[0-9a-f]{32}$" }, { "type": "null" }] },
+    "source": { "type": "string", "minLength": 1 },
+    "sources": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "unknown_fields": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "extras": { "type": "object" }
+  },
+  "required": [
+    "file_id", "name", "mime", "parent_ids", "size_bytes", "observed_at",
+    "owner_status", "visibility_status", "modified_at", "sha256", "md5",
+    "source", "unknown_fields"
+  ],
+  "additionalProperties": true
+}
